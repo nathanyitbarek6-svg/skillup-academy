@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D4AF37">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SkillUp Academy">
+    <meta property="og:title" content="SkillUp Academy | Contact & FAQ">
+    <meta property="og:description" content="Contact SkillUp Academy - send a message, find the Bole campus, and read answers to common questions.">
+    <meta property="og:image" content="og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="Contact SkillUp Academy - send a message, find the Bole campus, and read answers to common questions.">
+    <title>SkillUp Academy | Contact & FAQ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tailwind.css">
+
+    <script src="theme-init.js"></script>
+</head>
+
+<body data-page="contact" class="selection:bg-gold-500 selection:text-obsidian-950">
+
+    <main class="pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold-600 font-bold text-xs tracking-widest">Get In Touch</span>
+                <h1 class="font-serif text-3xl sm:text-5xl font-black text-obsidian-900 dark:text-cream-100 mt-2">Contact SkillUp Academy</h1>
+                <p class="text-xs sm:text-sm text-obsidian-800 dark:text-cream-300 mt-3 leading-relaxed">
+                    Questions about a bootcamp, fees or registration? Send us a message and the admissions team will reply.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+                <!-- Contact details -->
+                <div class="lg:col-span-2 space-y-6">
+                    <a href="mailto:admissions@skillupacademy.et" class="card-luxury rounded-3xl p-6 flex items-center gap-4">
+                        <span class="w-12 h-12 shrink-0 rounded-2xl bg-gold-500/10 text-gold-500 flex items-center justify-center text-xl"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                        <span><span class="block text-xs font-bold text-gold-600">Email</span><span class="block text-sm font-bold text-obsidian-900 dark:text-cream-100 break-all">admissions@skillupacademy.et</span></span>
+                    </a>
+                    <a href="tel:+251911002244" class="card-luxury rounded-3xl p-6 flex items-center gap-4">
+                        <span class="w-12 h-12 shrink-0 rounded-2xl bg-gold-500/10 text-gold-500 flex items-center justify-center text-xl"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                        <span><span class="block text-xs font-bold text-gold-600">Phone</span><span class="block text-sm font-bold text-obsidian-900 dark:text-cream-100">+251 911 00 22 44</span></span>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Bole+Sub-City,+Addis+Ababa,+Ethiopia" target="_blank" rel="noopener noreferrer" class="card-luxury rounded-3xl p-6 flex items-center gap-4">
+                        <span class="w-12 h-12 shrink-0 rounded-2xl bg-gold-500/10 text-gold-500 flex items-center justify-center text-xl"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                        <span><span class="block text-xs font-bold text-gold-600">Campus</span><span class="block text-sm font-bold text-obsidian-900 dark:text-cream-100">Bole Sub-City, Addis Ababa</span><span class="block text-xs text-obsidian-800 dark:text-cream-300 mt-0.5">Get directions <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span>
+                    </a>
+                </div>
+
+                <!-- Contact form -->
+                <form onsubmit="handleContactSubmit(event)" class="lg:col-span-3 card-luxury rounded-3xl p-8 space-y-4">
+                    <h2 class="font-serif text-xl font-black text-obsidian-900 dark:text-cream-100">Send us a message</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="contact-name" class="block text-xs font-bold text-gold-600 mb-1">Full Name</label>
+                            <input id="contact-name" type="text" required autocomplete="name" maxlength="80" class="w-full px-4 py-3 rounded-xl bg-cream-100 dark:bg-obsidian-800 border border-gold-500/30 text-xs font-semibold focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label for="contact-email" class="block text-xs font-bold text-gold-600 mb-1">Email Address</label>
+                            <input id="contact-email" type="email" required autocomplete="email" class="w-full px-4 py-3 rounded-xl bg-cream-100 dark:bg-obsidian-800 border border-gold-500/30 text-xs font-semibold focus:outline-none focus:border-gold-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="contact-subject" class="block text-xs font-bold text-gold-600 mb-1">Subject</label>
+                        <select id="contact-subject" class="w-full px-4 py-3 rounded-xl bg-cream-100 dark:bg-obsidian-800 border border-gold-500/30 text-xs font-semibold focus:outline-none focus:border-gold-500">
+                            <option>Question about a bootcamp</option>
+                            <option>Fees and payment</option>
+                            <option>Registration help</option>
+                            <option>Certificates</option>
+                            <option>Something else</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="contact-message" class="block text-xs font-bold text-gold-600 mb-1">Message</label>
+                        <textarea id="contact-message" required rows="5" maxlength="1500" class="w-full px-4 py-3 rounded-xl bg-cream-100 dark:bg-obsidian-800 border border-gold-500/30 text-xs font-semibold focus:outline-none focus:border-gold-500 resize-y"></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-gold-shimmer py-3.5 rounded-xl text-xs font-black">Send Message</button>
+                    <p class="text-xs text-obsidian-800 dark:text-cream-300 leading-relaxed">This opens your email app with the message filled in. Press Send there to finish.</p>
+                </form>
+            </div>
+
+            <!-- FAQ -->
+            <section class="mt-24 max-w-3xl mx-auto" aria-labelledby="faq-heading">
+                <div class="text-center mb-10">
+                    <span class="text-gold-600 font-bold text-xs tracking-widest">Quick Answers</span>
+                    <h2 id="faq-heading" class="font-serif text-3xl font-black text-obsidian-900 dark:text-cream-100 mt-2">Frequently Asked Questions</h2>
+                </div>
+                <div class="space-y-3">
+                    <details class="faq-item card-luxury rounded-2xl p-5" open>
+                        <summary class="text-sm font-bold text-obsidian-900 dark:text-cream-100">How do I register for a bootcamp?<i class="faq-chevron fa-solid fa-chevron-down text-gold-500 text-xs" aria-hidden="true"></i></summary>
+                        <p class="text-xs sm:text-sm text-obsidian-800 dark:text-cream-300 leading-relaxed mt-3">Click <strong>Register Now</strong>, choose your program and payment method, and send the request. The academy team contacts you with payment instructions to confirm your seat.</p>
+                    </details>
+                    <details class="faq-item card-luxury rounded-2xl p-5">
+                        <summary class="text-sm font-bold text-obsidian-900 dark:text-cream-100">How can I pay?<i class="faq-chevron fa-solid fa-chevron-down text-gold-500 text-xs" aria-hidden="true"></i></summary>
+                        <p class="text-xs sm:text-sm text-obsidian-800 dark:text-cream-300 leading-relaxed mt-3">You can choose Telebirr, CBE Birr or Chapa when you register. Fees run from 2,500 ETB to 4,000 ETB depending on the program.</p>
+                    </details>
+                    <details class="faq-item card-luxury rounded-2xl p-5">
+                        <summary class="text-sm font-bold text-obsidian-900 dark:text-cream-100">Can I try a lesson for free?<i class="faq-chevron fa-solid fa-chevron-down text-gold-500 text-xs" aria-hidden="true"></i></summary>
+                        <p class="text-xs sm:text-sm text-obsidian-800 dark:text-cream-300 leading-relaxed mt-3">Yes. The <a href="courses.html" class="font-bold underline hover:text-gold-500">Courses</a> page has free YouTube starter lessons for every track.</p>
+                    </details>
+                    <details class="faq-item card-luxury rounded-2xl p-5">
+                        <summary class="text-sm font-bold text-obsidian-900 dark:text-cream-100">How do I get a certificate?<i class="faq-chevron fa-solid fa-chevron-down text-gold-500 text-xs" aria-hidden="true"></i></summary>
+                        <p class="text-xs sm:text-sm text-obsidian-800 dark:text-cream-300 leading-relaxed mt-3">Create an account, save a course, mark it completed on your <a href="dashboard.html" class="font-bold underline hover:text-gold-500">Dashboard</a>, then print the certificate or save it as a PDF.</p>
+                    </details>
+                    <details class="faq-item card-luxury rounded-2xl p-5">
+                        <summary class="text-sm font-bold text-obsidian-900 dark:text-cream-100">Is my account saved online?<i class="faq-chevron fa-solid fa-chevron-down text-gold-500 text-xs" aria-hidden="true"></i></summary>
+                        <p class="text-xs sm:text-sm text-obsidian-800 dark:text-cream-300 leading-relaxed mt-3">Accounts are currently saved on the device you use, so your saved courses will not follow you to another phone or computer. Cloud sync is planned for Phase 2 of the roadmap.</p>
+                    </details>
+                    <details class="faq-item card-luxury rounded-2xl p-5">
+                        <summary class="text-sm font-bold text-obsidian-900 dark:text-cream-100">Which languages does the site support?<i class="faq-chevron fa-solid fa-chevron-down text-gold-500 text-xs" aria-hidden="true"></i></summary>
+                        <p class="text-xs sm:text-sm text-obsidian-800 dark:text-cream-300 leading-relaxed mt-3">Menus and main headings are available in 10 languages, including Amharic, Afaan Oromoo and Tigrinya. Use the globe selector in the menu bar.</p>
+                    </details>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="layout.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D4AF37">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SkillUp Academy">
+    <meta property="og:title" content="SkillUp Academy | Courses & Video Labs">
+    <meta property="og:description" content="SkillUp Academy Courses - Watch YouTube video lessons, save courses to your dashboard, and enroll.">
+    <meta property="og:image" content="og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="SkillUp Academy Courses - Watch YouTube video lessons, save courses to your dashboard, and enroll.">
+    <title>SkillUp Academy | Courses & Video Labs</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tailwind.css">
+
+    <script src="theme-init.js"></script>
+</head>
+
+<body data-page="courses" class="selection:bg-gold-500 selection:text-obsidian-950">
+    
+    
+    
+    
+
+    
+
+    
+
+    <main class="pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-gold-600 font-bold text-xs tracking-widest" data-i18n="courses_tag">Academic Bootcamps & Video Labs</span>
+                    <h1 class="font-serif text-3xl sm:text-5xl font-black text-obsidian-900 dark:text-cream-100 mt-2" data-i18n="courses_title">Explore Our Intensive Tracks</h1>
+                    <p class="text-xs sm:text-sm text-obsidian-800 dark:text-cream-300 mt-3 max-w-2xl" data-i18n="courses_sub">
+                        Watch full YouTube starter lessons here, save courses to your Dashboard, mark completion, and generate your certificate.
+                    </p>
+                </div>
+                <a href="dashboard.html" class="btn-gold-shimmer px-5 py-3 rounded-xl text-xs flex items-center gap-2 self-start md:self-auto">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Open My Dashboard</span>
+                </a>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-10">
+                <div class="w-full md:w-80 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute start-4 top-1/2 -translate-y-1/2 text-gold-500"></i>
+                    <input type="text" id="course-search" onkeyup="filterCourses()" placeholder="Search courses, skills, tools..." aria-label="Search courses" class="w-full ps-11 pe-4 py-3 rounded-2xl bg-cream-100 dark:bg-obsidian-800 border border-gold-500/30 text-xs font-semibold focus:outline-none focus:border-gold-500">
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button onclick="setCategoryFilter('all', this)" class="cat-filter-btn active bg-gold-500 text-obsidian-950 font-black px-4 py-2 rounded-xl text-xs transition-all">All (6)</button>
+                    <button onclick="setCategoryFilter('dev', this)" class="cat-filter-btn bg-cream-200 dark:bg-obsidian-800 text-obsidian-900 dark:text-cream-200 font-bold px-4 py-2 rounded-xl text-xs transition-all">Web Dev</button>
+                    <button onclick="setCategoryFilter('design', this)" class="cat-filter-btn bg-cream-200 dark:bg-obsidian-800 text-obsidian-900 dark:text-cream-200 font-bold px-4 py-2 rounded-xl text-xs transition-all">UI/UX Design</button>
+                    <button onclick="setCategoryFilter('marketing', this)" class="cat-filter-btn bg-cream-200 dark:bg-obsidian-800 text-obsidian-900 dark:text-cream-200 font-bold px-4 py-2 rounded-xl text-xs transition-all">Marketing</button>
+                    <button onclick="setCategoryFilter('data', this)" class="cat-filter-btn bg-cream-200 dark:bg-obsidian-800 text-obsidian-900 dark:text-cream-200 font-bold px-4 py-2 rounded-xl text-xs transition-all">Data & AI</button>
+                </div>
+            </div>
+
+            <div id="course-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </main>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <script src="layout.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

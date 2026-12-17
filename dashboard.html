@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D4AF37">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SkillUp Academy">
+    <meta property="og:title" content="SkillUp Academy | Student Learning Dashboard">
+    <meta property="og:description" content="SkillUp Academy Student Learning Dashboard - Saved courses, progress tracking, and certificates.">
+    <meta property="og:image" content="og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="SkillUp Academy Student Learning Dashboard - Saved courses, progress tracking, and certificates.">
+    <title>SkillUp Academy | Student Learning Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tailwind.css">
+
+    <script src="theme-init.js"></script>
+</head>
+
+<body data-page="dashboard" class="selection:bg-gold-500 selection:text-obsidian-950">
+    
+    
+    
+    
+
+    
+
+    
+
+    <main class="pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-gold-600 font-bold text-xs tracking-widest" data-i18n="dash_tag">Personalized Learning Workspace</span>
+                    <h1 class="font-serif text-3xl sm:text-5xl font-black text-obsidian-900 dark:text-cream-100 mt-2" data-i18n="dash_title">Student Learning Dashboard</h1>
+                </div>
+                <div id="dashboard-student-badge" class="card-luxury px-4 py-2.5 rounded-2xl flex items-center gap-3 text-xs">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
+                    <span id="dashboard-student-status" class="font-bold">Guest Mode — Sign in to sync your profile</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+                <div class="card-luxury p-6 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold tracking-wider text-gold-600">Saved Courses</p>
+                        <p id="dash-saved-count" class="font-serif text-3xl font-black text-obsidian-900 dark:text-cream-100 mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-500 flex items-center justify-center text-xl"><i class="fa-solid fa-bookmark"></i></div>
+                </div>
+
+                <div class="card-luxury p-6 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold tracking-wider text-gold-600">Completed Tracks</p>
+                        <p id="dash-completed-count" class="font-serif text-3xl font-black text-obsidian-900 dark:text-cream-100 mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
+
+                <div class="card-luxury p-6 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold tracking-wider text-gold-600">Certificates Earned</p>
+                        <p id="dash-cert-count" class="font-serif text-3xl font-black text-obsidian-900 dark:text-cream-100 mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-500 flex items-center justify-center text-xl"><i class="fa-solid fa-award"></i></div>
+                </div>
+            </div>
+
+            <div id="dashboard-courses-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+    </main>
+
+    
+
+    
+
+    <div id="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-heading" class="fixed inset-0 z-[10004] flex items-center justify-center bg-obsidian-950/85 backdrop-blur-md hidden p-4 overflow-y-auto">
+        <div class="w-full max-w-3xl my-auto">
+            <div id="certificate-printable" class="bg-cream-100 text-obsidian-900 p-8 sm:p-12 rounded-3xl border-4 border-gold-500 shadow-2xl relative">
+                <div class="flex flex-col sm:flex-row items-center justify-between border-b-2 border-gold-500/40 pb-5 mb-8 gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-obsidian-950 text-gold-400 font-serif font-black text-xl flex items-center justify-center border border-gold-500">XG</div>
+                        <div>
+                            <p id="cert-modal-heading" class="font-serif text-lg sm:text-xl font-black tracking-wider text-obsidian-900">SKILLUP ACADEMY</p>
+                            <p class="text-xs font-bold tracking-widest text-gold-700">XG-VISION Tech Campus • Certificate of Completion</p>
+                        </div>
+                    </div>
+                    <div class="text-center sm:text-end">
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-700 text-xs font-black tracking-widest">Course Completion</span>
+                        <p id="cert-id-display" class="text-xs font-mono font-bold text-obsidian-800 mt-1">ID: SUA-2026-0000</p>
+                    </div>
+                </div>
+
+                <div class="text-center space-y-4 py-2">
+                    <p class="text-xs tracking-[0.25em] font-bold text-gold-700">This Certifies That</p>
+                    <h3 id="cert-recipient-name" class="font-serif text-3xl sm:text-5xl font-black text-obsidian-950 border-b-2 border-gold-500/50 pb-3 inline-block px-6">Student Name</h3>
+                    <p class="text-xs sm:text-sm text-obsidian-800 max-w-xl mx-auto leading-relaxed">
+                        has successfully completed the intensive curriculum, practical labs, and project requirements for
+                    </p>
+                    <h4 id="cert-course-title" class="font-serif text-xl sm:text-2xl font-extrabold text-gold-700">Full-Stack Web Fundamentals</h4>
+                    <p class="text-xs text-obsidian-800 font-semibold">
+                        Duration: <span id="cert-duration-display">8 Weeks</span> • Issued on: <span id="cert-date-display">November 23, 2026</span>
+                    </p>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-gold-500/30 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-start">
+                    <div>
+                        <p class="font-serif text-sm font-black text-obsidian-950">XG-Vision</p>
+                        <p class="text-xs font-bold tracking-wider text-gold-700">Founder & Chief Mentor</p>
+                    </div>
+                    <div class="w-16 h-16 rounded-full border-2 border-gold-500 bg-gold-500/10 flex flex-col items-center justify-center">
+                        <i class="fa-solid fa-award text-gold-600 text-xl"></i>
+                        <span class="text-xs font-black text-gold-700">Awarded</span>
+                    </div>
+                    <div class="sm:text-end">
+                        <p class="font-serif text-sm font-black text-obsidian-950">Academic Board</p>
+                        <p class="text-xs font-bold tracking-wider text-gold-700">SkillUp Digital Institute</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print mt-5 flex flex-wrap items-center justify-end gap-3">
+                <button onclick="downloadCertificateRecord()" class="px-5 py-2.5 rounded-xl bg-cream-200 dark:bg-obsidian-800 border border-gold-500/40 text-xs font-bold hover:border-gold-500 transition-all">
+                    <i class="fa-solid fa-file-lines text-gold-500 me-1.5"></i> Download Record (.TXT)
+                </button>
+                <button onclick="window.print()" class="btn-gold-shimmer px-6 py-2.5 rounded-xl text-xs font-black">
+                    <i class="fa-solid fa-print me-1.5"></i> Print / Save as PDF
+                </button>
+                <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-obsidian-900 text-cream-100 border border-gold-500/30 text-xs font-bold hover:border-gold-500">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+
+    
+
+    <script src="layout.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

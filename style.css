@@ -1,0 +1,695 @@
+/* ==========================================================================
+   SkillUp Academy | Shared Multi-Page Stylesheet
+   ========================================================================== */
+
+:root {
+    --motion-gold: #D4AF37;
+    --motion-gold-bright: #FFD700;
+    --motion-gold-dark: #8B6508;
+    --motion-cream: #FBF8F3;
+    --motion-ink: #0F0F0F;
+    --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7.5rem;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans Ethiopic', 'Noto Sans Arabic', sans-serif;
+    background-color: #FBF8F3;
+    color: #0F0F0F;
+    overflow-x: clip;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.dark body {
+    background-color: #0F0F0F;
+    color: #FBF8F3;
+}
+
+/* Prevent two-line awkward wrapping in navbar items */
+.nav-single-line {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Accessibility Focus Outline */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--motion-gold);
+    outline-offset: 3px;
+}
+
+/* Scroll Progress Bar */
+#scroll-progress {
+    position: fixed;
+    inset: 0 auto auto 0;
+    height: 3px;
+    width: 0%;
+    z-index: 10001;
+    pointer-events: none;
+    background: linear-gradient(90deg, #8B6508, #D4AF37, #FFF1A8);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.65);
+    transform-origin: left center;
+}
+
+/* Particle Canvas */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    opacity: 0.46;
+    pointer-events: none;
+}
+
+body > header, body > section, body > main, body > footer, body > .page-wrap {
+    position: relative;
+    z-index: 1;
+    
+
+
+
+
+
+    
+}
+body > header { z-index: 100; }
+
+/* Custom Gold Ring Cursor */
+#cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #D4AF37;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10010;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+}
+
+#cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 2px solid #D4AF37;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10010;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+    transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+}
+
+body.cursor-hover #cursor-ring {
+    width: 54px;
+    height: 54px;
+    background-color: rgba(212, 175, 55, 0.15);
+    border-color: #FFD700;
+}
+
+/* Gold Shimmer Buttons */
+.btn-gold-shimmer {
+    background: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #B8860B 100%);
+    background-size: 200% 200%;
+    transition: all 0.4s ease;
+    color: #0F0F0F;
+    font-weight: 800;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.btn-gold-shimmer:hover {
+    background-position: 100% 0;
+    box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.45);
+    transform: translateY(-2px);
+}
+
+.btn-gold-shimmer::after {
+    content: "";
+    position: absolute;
+    top: -130%;
+    bottom: -130%;
+    left: -45%;
+    width: 28%;
+    transform: rotate(22deg) translateX(-220%);
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+}
+
+.btn-gold-shimmer:hover::after {
+    animation: buttonSweep 0.75s ease;
+}
+
+@keyframes buttonSweep {
+    to { transform: rotate(22deg) translateX(620%); }
+}
+
+/* Glassmorphism Cards */
+.card-luxury, .course-card {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+    position: relative;
+    isolation: isolate;
+    transform-style: preserve-3d;
+    overflow: hidden;
+    transition: transform 0.45s var(--motion-ease), box-shadow 0.45s ease, border-color 0.3s ease;
+}
+
+.dark .card-luxury, .dark .course-card {
+    background: rgba(24, 24, 27, 0.88);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.card-luxury::before, .course-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    background: radial-gradient(360px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(212, 175, 55, 0.16), transparent 54%);
+}
+
+.card-luxury:hover::before, .course-card:hover::before {
+    opacity: 1;
+}
+
+.card-luxury:hover, .course-card:hover {
+    border-color: #D4AF37;
+    transform: translateY(-4px);
+    box-shadow: 0 24px 55px -24px rgba(184, 134, 11, 0.32);
+}
+
+/* Gold Gradient Text */
+.text-gold-gradient {
+    background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #FFD700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Ambient Light Orbs & Grid */
+.motion-orb {
+    position: absolute;
+    width: clamp(17rem, 40vw, 42rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.2;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.38) 0%, rgba(212, 175, 55, 0.12) 35%, transparent 70%);
+    filter: blur(10px);
+    animation: orbDrift 12s ease-in-out infinite alternate;
+}
+.motion-orb.orb-a { top: 7%; left: -14%; }
+.motion-orb.orb-b { right: -14%; bottom: -5%; animation-delay: -5s; }
+
+@keyframes orbDrift {
+    from { transform: translate3d(0, 0, 0) scale(0.94); }
+    to { transform: translate3d(4vw, -24px, 0) scale(1.08); }
+}
+
+.motion-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.13;
+    background-image: linear-gradient(rgba(212, 175, 55, 0.13) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(212, 175, 55, 0.13) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+/* Floating Quotes */
+@keyframes floatLeft {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+@keyframes floatRight {
+    0%, 100% { transform: translateY(0px) rotate(1deg); }
+    50% { transform: translateY(-12px) rotate(-1deg); }
+}
+.float-quote-left { animation: floatLeft 6s ease-in-out infinite; }
+.float-quote-right { animation: floatRight 7s ease-in-out infinite; }
+
+/* Clean Certificate Print Styling */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+    #certificate-printable, #certificate-printable * {
+        visibility: visible !important;
+    }
+    #certificate-printable {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: 3px solid #D4AF37 !important;
+        background: #FBF8F3 !important;
+        color: #0F0F0F !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #F3EFE6; }
+.dark ::-webkit-scrollbar-track { background: #0F0F0F; }
+::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
+/* Responsive & Reduced Motion */
+@media (hover: none), (pointer: coarse) {
+    #cursor-dot, #cursor-ring { display: none !important; }
+    .card-luxury:hover, .course-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   Added: drawer, side panel, scroll lock, contrast
+   ========================================================================== */
+#mobile-drawer { overscroll-behavior: contain; }
+#mobile-drawer.is-open { transform: none; visibility: visible; }
+#drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+body.modal-open, body.drawer-open { overflow: hidden; }
+
+[data-panel-toggle].panel-on { background: rgba(212, 175, 55, 0.2); border-color: #D4AF37; }
+#right-side-panel { scrollbar-width: thin; }
+
+/* Light mode: bright gold text on cream is hard to read, so use the darker gold for text (icons keep the bright gold) */
+html:not(.dark) .text-gold-500:not(i) { color: #8B6508; }
+/* Dark mode: the darker golds need lightening on a dark background */
+html.dark .text-gold-600, html.dark .text-gold-700 { color: #E6CA65; }
+/* The certificate is always cream paper, in both themes */
+#certificate-printable .text-gold-500 { color: #8B6508 !important; }
+#certificate-printable .text-gold-600, #certificate-printable .text-gold-700 { color: #6F5006 !important; }
+
+@media print { #mobile-drawer, #drawer-backdrop, header { display: none !important; } }
+
+/* Drawer open on desktop: keep layout steady when page scroll is locked */
+html { scrollbar-gutter: stable; }
+.sku-chat-root {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9999;
+  font-family: "Inter", "Noto Sans Ethiopic", sans-serif;
+}
+
+.sku-chat-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 179, 8, 0.55);
+  background: #111318;
+  color: #facc15;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.sku-chat-fab:hover {
+  transform: translateY(-2px);
+  background: #1c2029;
+}
+
+.sku-chat-window {
+  position: fixed;
+  bottom: 76px;
+  left: 20px;
+  width: 356px;
+  max-width: calc(100vw - 32px);
+  height: 475px;
+  max-height: calc(100vh - 105px);
+  border-radius: 18px;
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sku-chat-window[hidden],
+.sku-ai-panel[hidden],
+.sku-human-panel[hidden] {
+  display: none;
+}
+
+.sku-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #111318;
+  color: #f9fafb;
+}
+
+.sku-chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sku-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #eab308, #ca8a04);
+  color: #111318;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sku-chat-brand strong {
+  display: block;
+  font-size: 13.5px;
+}
+
+.sku-chat-brand span {
+  display: block;
+  font-size: 12px;
+  color: #facc15;
+}
+
+.sku-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sku-lang-select {
+  background: #1f2430;
+  color: #f9fafb;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  border-radius: 8px;
+  padding: 4px 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sku-close-btn {
+  background: transparent;
+  border: none;
+  color: #f9fafb;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.sku-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.sku-tab-btn {
+  padding: 9px 8px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4b5563;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.sku-tab-btn.is-active {
+  color: #111318;
+  background: #ffffff;
+  border-bottom-color: #eab308;
+}
+
+.sku-ai-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.sku-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: #f8fafc;
+}
+
+.sku-msg {
+  max-width: 85%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sku-msg--bot {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  border-bottom-left-radius: 4px;
+}
+
+.sku-msg--user {
+  align-self: flex-end;
+  background: #111318;
+  color: #f9fafb;
+  border-bottom-right-radius: 4px;
+}
+
+.sku-msg a {
+  color: #b45309;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.sku-chips {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+}
+
+.sku-chip {
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 179, 8, 0.5);
+  background: #fefce8;
+  color: #854d0e;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sku-form {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+}
+
+.sku-input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.sku-input:focus {
+  border-color: #eab308;
+}
+
+.sku-send-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #111318;
+  color: #facc15;
+  cursor: pointer;
+}
+
+.sku-human-panel {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  background: #f8fafc;
+}
+
+.sku-human-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sku-human-card h4 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  color: #111318;
+}
+
+.sku-human-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sku-human-link {
+  display: block;
+  text-align: center;
+  padding: 9px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.sku-human-link--gold {
+  background: #111318;
+  color: #facc15;
+}
+
+.sku-human-link--light {
+  background: #fefce8;
+  color: #111318;
+  border: 1px solid rgba(234, 179, 8, 0.5);
+}
+
+.sku-human-form {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sku-human-form textarea {
+  width: 100%;
+  min-height: 68px;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   Photo backgrounds (hero banners). A dark gradient sits under the photo,
+   so the banner still looks good if the image cannot load.
+   ========================================================================== */
+.photo-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: linear-gradient(135deg, #070707, #18181B);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+}
+.photo-hero::before {
+    content: "";
+    position: absolute; inset: 0; z-index: -2;
+    background: var(--hero-photo) center / cover no-repeat;
+    transform: scale(1.04);
+    animation: heroZoom 18s ease-in-out infinite alternate;
+}
+.photo-hero::after {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(7, 7, 7, 0.72) 0%, rgba(7, 7, 7, 0.55) 45%, rgba(7, 7, 7, 0.82) 100%),
+                radial-gradient(60% 80% at 50% 0%, rgba(212, 175, 55, 0.22), transparent 70%);
+}
+@keyframes heroZoom { to { transform: scale(1.12); } }
+/* light text on the dark photo (both themes) */
+.photo-hero h1, .photo-hero h2.hero-light, .photo-hero .hero-text { color: #FBF8F3 !important; }
+.photo-hero .hero-eyebrow { color: #FFD700 !important; }
+.photo-hero .motion-grid { opacity: 0.2; }
+@media (prefers-reduced-motion: reduce) { .photo-hero::before { animation: none; } }
+
+
+/* ==========================================================================
+   Accessibility & polish
+   ========================================================================== */
+.skip-link {
+    position: fixed; top: 8px; inset-inline-start: 8px; z-index: 10020;
+    padding: .6rem 1rem; border-radius: .75rem; font-size: 13px; font-weight: 800;
+    background: #D4AF37; color: #0F0F0F; transform: translateY(-200%); transition: transform .2s ease;
+}
+.skip-link:focus { transform: none; }
+main:focus, .page-wrap:focus { outline: none; }
+
+/* Reduce-animations switch (menu drawer) */
+.motion-switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; border-radius: 999px; border: 1px solid rgba(212,175,55,.5); background: #E8E1D3; cursor: pointer; transition: background .2s; }
+.dark .motion-switch { background: #18181B; }
+.motion-switch-knob { position: absolute; top: 2px; inset-inline-start: 2px; width: 18px; height: 18px; border-radius: 50%; background: #8B6508; transition: transform .2s, background .2s; }
+.motion-switch[aria-checked="true"] { background: #D4AF37; }
+.motion-switch[aria-checked="true"] .motion-switch-knob { transform: translateX(20px); background: #0F0F0F; }
+html[dir="rtl"] .motion-switch[aria-checked="true"] .motion-switch-knob { transform: translateX(-20px); }
+
+/* Same effect as the visitor's "prefers-reduced-motion" setting, but chosen from the site menu */
+html.reduce-motion { scroll-behavior: auto; }
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+}
+html.reduce-motion #cursor-dot, html.reduce-motion #cursor-ring, html.reduce-motion #particleCanvas { display: none !important; }
+html.reduce-motion .card-luxury:hover, html.reduce-motion .course-card:hover { transform: none; }
+
+/* FAQ accordion (contact page) */
+.faq-item summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .faq-chevron { transition: transform .25s ease; }
+.faq-item[open] summary .faq-chevron { transform: rotate(180deg); }
